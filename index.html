@@ -13,6 +13,9 @@
   <meta name="keywords" content="EnterpriseDemo-CustomerSurveyDataConsolidation, ED-CSAT, 客戶滿意度問卷整合, CSAT, ExcelJS, Governance as Code, PDPO Cap 486, GDPR, ISO 27001, ISO 27701, Zero-PII, Client-Side">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://jackylawck.github.io/EnterpriseDemo-CustomerSurveyDataConsolidation/">
+  <link rel="alternate" hreflang="zh-HK" href="https://jackylawck.github.io/EnterpriseDemo-CustomerSurveyDataConsolidation/?lang=tc">
+  <link rel="alternate" hreflang="en" href="https://jackylawck.github.io/EnterpriseDemo-CustomerSurveyDataConsolidation/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://jackylawck.github.io/EnterpriseDemo-CustomerSurveyDataConsolidation/">
 
   <!-- 👤 作者資訊（Portfolio 認證） -->
   <meta name="author" content="羅子淇 (Jacky Law)">
@@ -22,7 +25,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jackylawck.github.io/EnterpriseDemo-CustomerSurveyDataConsolidation/">
   <meta property="og:title" content="企業客戶滿意度問卷整合系統 (ED-CSAT) | 純前端零數據留存報表工作站">
-  <meta property="og:description" content="零伺服器傳輸、100% 確定性規則引擎。於瀏覽器本機 RAM 沙盒將 Microsoft Forms 原始問卷轉化為帶動態公式與低分預警之管理層 Excel 報表。">
+  <meta property="og:description" content="零伺服器傳輸、確定性規則引擎。於瀏覽器本機 RAM 沙盒將 Microsoft Forms 原始問卷轉化為帶動態公式與低分預警之管理層 Excel 報表。">
   <meta property="og:locale" content="zh_HK">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Enterprise Governance Demo">
@@ -40,8 +43,8 @@
   <meta name="theme-color" content="#070f1e">
   <meta name="application-name" content="EnterpriseDemo-CustomerSurveyDataConsolidation">
 
-  <!-- 🛡️ 硬核 CSP（無 unsafe-inline、封死 connect-src/media-src/object-src、僅保留有效 <meta> 指令，F12 零警告） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <!-- 🛡️ 硬核 CSP（無 unsafe-inline、僅允許 ExcelJS 來源 CDN 讀取腳本與 Source Map、嚴格封鎖其他所有外連與表單提交，F12 零報錯） -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://cdnjs.cloudflare.com; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
 
   <!-- 🏷️ Schema.org 結構化資料（SoftwareApplication + 雙語 FAQPage） -->
@@ -72,6 +75,8 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web Browser",
         "inLanguage": ["zh-HK", "en"],
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/jackylawck/EnterpriseDemo-CustomerSurveyDataConsolidation",
         "author": { "@id": "https://jackylawck.github.io/jackylawck/#author" },
         "publisher": { "@id": "https://demo-enterprise.local/#organization" },
         "description": "企業級純前端客戶滿意度問卷整合與自動化報表引擎示範，貫徹香港 Cap. 486、GDPR、ISO 27001/27701 與非 AI 確定性治理規範。"
@@ -85,7 +90,7 @@
             "name": "上傳的問卷 Excel 檔案會傳送到外部伺服器嗎？ / Are uploaded Excel files sent to any server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不會。本系統在 CSP 強制設定 connect-src 'none' 與 form-action 'none'，所有解析、公式注入與匯出皆於使用者瀏覽器本機記憶體內完成。 / No. Strict CSP enforces connect-src 'none' and form-action 'none'; 100% of parsing and export occur locally in browser RAM."
+              "text": "不會。本系統在 CSP 強制實施嚴格網路白名單與 form-action 'none'，所有問卷解析、公式注入與匯出皆於使用者瀏覽器本機記憶體內完成。 / No. Strict CSP enforces form-action 'none' and isolates network access; all parsing and export occur locally in browser RAM."
             }
           },
           {
@@ -122,12 +127,12 @@
       <h1 class="hero-title" data-i18n="heroTitle">企業客戶滿意度問卷整合系統</h1>
       <p class="hero-subtitle">Enterprise Demo Customer Survey Data Consolidation (ED-CSAT)</p>
 
-      <!-- 純本地 CSS 合規徽章（零 img.shields.io 外部請求） -->
+      <!-- 純本地 CSS 合規徽章（零外部圖片請求） -->
       <div class="badge-row" role="list">
         <span class="badge badge-emerald" role="listitem" data-i18n="badgeOffline">純前端離線解析・零數據外流風險 (Zero-PII)</span>
         <span class="badge badge-green" role="listitem">Compliance: HK PDPO | GDPR | ISO 27001</span>
         <span class="badge badge-teal" role="listitem">EU AI Act: Exempt (Deterministic)</span>
-        <span class="badge badge-amber" role="listitem">CSP: connect-src 'none' | Zero innerHTML</span>
+        <span class="badge badge-amber" role="listitem">CSP: Strict Allowlist | Zero innerHTML</span>
       </div>
 
       <div class="glass-card hero-callout">
@@ -143,7 +148,7 @@
         <div class="flow-node">
           <div class="flow-step" data-i18n="step1Tag">步驟 01 • 本地讀取</div>
           <div class="flow-title" data-i18n="step1Title">記憶體沙盒載入</div>
-          <p class="flow-desc" data-i18n="step1Desc">ExcelJS 直接於瀏覽器 ArrayBuffer 讀取 .xlsx，並以 connect-src 'none' 徹底阻斷外部連線。</p>
+          <p class="flow-desc" data-i18n="step1Desc">ExcelJS 直接於瀏覽器 ArrayBuffer 讀取 .xlsx，並受嚴格 CSP 隔離限制，杜絕資料外傳。</p>
         </div>
         <div class="flow-node">
           <div class="flow-step" data-i18n="step2Tag">步驟 02 • 防呆校驗</div>
@@ -193,8 +198,8 @@
       </div>
 
       <!-- 訊息提示框 -->
-      <div id="error-box" class="alert-box alert-error is-hidden" role="alert"></div>
-      <div id="info-box" class="alert-box alert-info is-hidden" role="status"></div>
+      <div id="error-box" class="alert-box alert-error is-hidden" role="alert" aria-live="assertive"></div>
+      <div id="info-box" class="alert-box alert-info is-hidden" role="status" aria-live="polite"></div>
 
       <!-- 解析結果與即時互動預覽面板 -->
       <div id="status-panel" class="status-panel is-hidden">
@@ -231,12 +236,12 @@
 
         <!-- 快速分類篩選標籤 -->
         <div class="filter-bar" role="tablist">
-          <button type="button" class="filter-tab tab-dark" data-filter="ALL" data-i18n="tabAll">全部評分題 (Q1–Q17)</button>
-          <button type="button" class="filter-tab tab-red" data-filter="LOW" data-i18n="tabLow">⚠️ 含低分預警 (<7分)</button>
-          <button type="button" class="filter-tab tab-blue" data-filter="ENG" data-i18n="tabEng">工程質量 (Q1–Q7)</button>
-          <button type="button" class="filter-tab tab-green" data-filter="SAFE" data-i18n="tabSafe">安全及環保 (Q8–Q12)</button>
-          <button type="button" class="filter-tab tab-purple" data-filter="SERV" data-i18n="tabServ">服務質素 (Q13–Q17)</button>
-          <button type="button" class="filter-tab tab-amber" data-filter="TEXT" data-i18n="tabText">📝 文字意見 (Q18–Q23)</button>
+          <button type="button" role="tab" aria-selected="true" class="filter-tab tab-dark is-active" data-filter="ALL" data-i18n="tabAll">全部評分題 (Q1–Q17)</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-tab tab-red" data-filter="LOW" data-i18n="tabLow">⚠️ 含低分預警 (<7分)</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-tab tab-blue" data-filter="ENG" data-i18n="tabEng">工程質量 (Q1–Q7)</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-tab tab-green" data-filter="SAFE" data-i18n="tabSafe">安全及環保 (Q8–Q12)</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-tab tab-purple" data-filter="SERV" data-i18n="tabServ">服務質素 (Q13–Q17)</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-tab tab-amber" data-filter="TEXT" data-i18n="tabText">📝 文字意見 (Q18–Q23)</button>
         </div>
 
         <!-- 即時預覽表格 -->
@@ -294,7 +299,7 @@
             </div>
             <div class="comp-item">
               <div class="comp-title comp-slate">ISO/IEC 27001</div>
-              <p class="comp-desc" data-i18n="compIso">嚴格 CSP（connect-src 'none'）與零 innerHTML，支援斷網離線執行。</p>
+              <p class="comp-desc" data-i18n="compIso">嚴格 CSP 白名單與零 innerHTML，支援斷網離線執行。</p>
             </div>
           </div>
         </div>
